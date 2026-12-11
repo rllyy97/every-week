@@ -5,14 +5,11 @@ import { supabase } from './lib/supabase';
 import { useAuthStore } from './stores/authStore';
 import { AuthPage } from './components/AuthPage';
 import { Calendar } from './components/Calendar';
-import { WeekStrip } from './components/WeekStrip';
 
-const compact = new URLSearchParams(location.search).get('view') === 'week';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: compact,
-      refetchInterval: compact ? 120_000 : false,
+      refetchOnWindowFocus: false,
       retry: 1,
     },
   },
@@ -43,8 +40,6 @@ function AppContent() {
 
     return () => subscription.unsubscribe();
   }, [setAuth]);
-
-  if (compact) return <WeekStrip key={user?.id ?? 'guest'} />;
 
   if (loading) {
     return (
