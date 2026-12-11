@@ -40,16 +40,10 @@ export function WeekStrip() {
   const root = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const query = new URLSearchParams(location.search);
-    const bg = query.get('bg');
-    if (bg && /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(bg)) {
-      document.documentElement.style.setProperty('--week-page', bg);
-    }
-    document.documentElement.dataset.weekTheme = query.get('theme') === 'light' ? 'light' : 'dark';
     if (!root.current || window.parent === window) return;
     // The parent only needs the frame height. Calendar contents stay on this origin.
     const observer = new ResizeObserver(() => {
-      window.parent.postMessage({ type: 'everyweek:height', height: Math.ceil(root.current?.getBoundingClientRect().height ?? 0) }, '*');
+      window.parent.postMessage({ type: 'everyweek:height', height: root.current?.offsetHeight }, '*');
     });
     observer.observe(root.current);
     return () => observer.disconnect();
